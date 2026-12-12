@@ -56,7 +56,7 @@ export default defineConfig({
       "unknown",
     ],
     ignoreCase: true,
-    internalPattern: ["@/", "#/"],
+    internalPattern: ["#/"],
     newlinesBetween: false,
     order: "asc",
     partitionByComment: true,
@@ -73,5 +73,6 @@ export default defineConfig({
     preserveWhitespace: false,
     stylesheet: "./src/app/globals.css",
   },
+  tabWidth: 2,
   trailingComma: "none",
 });
