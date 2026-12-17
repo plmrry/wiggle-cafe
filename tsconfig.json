@@ -29,7 +29,7 @@
     "tsBuildInfoFile": "node_modules/.tsbuildinfo",
     "useUnknownInCatchVariables": true
   },
-  "exclude": ["node_modules", "public/ffmpeg", ".archive"],
+  "exclude": ["node_modules", "public/ffmpeg", ".archive", "$archive-*"],
   "include": [
     "*.ts",
     "*.mts",

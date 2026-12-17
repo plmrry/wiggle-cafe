@@ -22,37 +22,18 @@ export default defineConfig({
   sortImports: {
     customGroups: [
       {
-        elementNamePattern: ["@vercel/*", "geist", "geist/*"],
-        groupName: "framework-libs",
-      },
-      {
-        elementNamePattern: ["lucide-react", "@radix-ui/*"],
-        groupName: "ui-libs",
-      },
-      {
-        elementNamePattern: [
-          "@/components",
-          "@/components/*",
-          "@/components/**",
-        ],
-        groupName: "app-components",
-      },
-      {
-        elementNamePattern: ["@/lib", "@/lib/*", "@/lib/**"],
-        groupName: "app-lib",
+        elementNamePattern: ["react", "react-**"],
+        groupName: "react-libs",
       },
     ],
     groups: [
+      "react-libs",
       "type-import",
-      "framework-libs",
-      "ui-libs",
       ["value-builtin", "value-external"],
-      ["type-internal", "type-subpath"],
-      ["app-components", "app-lib"],
-      ["value-internal", "value-subpath"],
+      "type-internal",
+      "value-internal",
       ["type-parent", "type-sibling", "type-index"],
       ["value-parent", "value-sibling", "value-index"],
-      "style",
       "unknown",
     ],
     ignoreCase: true,

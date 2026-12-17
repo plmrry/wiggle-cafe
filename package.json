@@ -9,10 +9,11 @@
   "scripts": {
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
+    ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
     "build": "next build",
     "copy:ffmpeg-core": "node ./src/scripts/copy-ffmpeg-core.mjs",
     "dev": "vercel env run -- portless run next dev",
-    "format": "pnpm .oxfmt && pnpm .oxlint",
+    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml",
     "format:check": "oxfmt -c oxfmt.config.ts --check .",
     "lint": "oxlint -c oxlint.config.ts .",
     "lint:fix": "oxlint -c oxlint.config.ts --fix .",
@@ -109,13 +110,14 @@
     "postcss-load-config": "latest",
     "tailwindcss": "latest",
     "ts-morph": "latest",
-    "turbo": "2.11.14",
+    "turbo": "2.11.17",
     "tw-animate-css": "latest",
     "typescript": "latest"
   },
   "devEngines": {
     "cpu": {
-      "name": "arm64"
+      "name": "arm64",
+      "onFail": "ignore"
     },
     "os": {
       "name": "darwin",
@@ -125,12 +127,12 @@
     "packageManager": {
       "name": "pnpm",
       "version": "12.x",
-      "onFail": "warn"
+      "onFail": "ignore"
     },
     "runtime": {
       "name": "node",
       "version": "26.x",
-      "onFail": "warn"
+      "onFail": "ignore"
     }
   },
   "engines": {
